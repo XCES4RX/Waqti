@@ -12,22 +12,63 @@
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign2.Defaults.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
-            <!-- Global modern card style -->
+            <!-- Waqti admin palette: quiet surfaces, time-aware semantic accents -->
+            <SolidColorBrush x:Key="WaqtiCanvasBrush" Color="#F3F6F4" />
+            <SolidColorBrush x:Key="WaqtiSurfaceBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="WaqtiInkBrush" Color="#20313A" />
+            <SolidColorBrush x:Key="WaqtiMutedBrush" Color="#65757B" />
+            <SolidColorBrush x:Key="WaqtiLineBrush" Color="#DCE5E2" />
+            <SolidColorBrush x:Key="WaqtiTealBrush" Color="#167C78" />
+            <SolidColorBrush x:Key="WaqtiTealTintBrush" Color="#E7F3F1" />
+            <SolidColorBrush x:Key="WaqtiSandBrush" Color="#D9A441" />
+            <SolidColorBrush x:Key="WaqtiSandTintBrush" Color="#FBF4E5" />
+            <SolidColorBrush x:Key="WaqtiCoralBrush" Color="#C65D52" />
+            <SolidColorBrush x:Key="WaqtiCoralTintBrush" Color="#F9ECEA" />
+
             <Style x:Key="ModernCard" TargetType="md:Card">
-                <Setter Property="Background" Value="#FFFFFF" />
-                <Setter Property="BorderBrush" Value="#E2E8F0" />
+                <Setter Property="Background" Value="{StaticResource WaqtiSurfaceBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource WaqtiLineBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="UniformCornerRadius" Value="12" />
                 <Setter Property="md:ElevationAssist.Elevation" Value="Dp1" />
             </Style>
 
-            <!-- Status Pill Style -->
+            <Style x:Key="WaqtiSectionTitle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{StaticResource WaqtiInkBrush}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+
+            <Style x:Key="WaqtiBodyText" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Foreground" Value="{StaticResource WaqtiInkBrush}" />
+            </Style>
+
             <Style x:Key="StatusPill" TargetType="Border">
                 <Setter Property="CornerRadius" Value="14" />
-                <Setter Property="Padding" Value="10,4" />
-                <Setter Property="Background" Value="#F1F5F9" />
-                <Setter Property="BorderBrush" Value="#E2E8F0" />
+                <Setter Property="Padding" Value="10,5" />
+                <Setter Property="Background" Value="{StaticResource WaqtiTealTintBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource WaqtiLineBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
+            </Style>
+
+            <Style x:Key="WaqtiActionButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                <Setter Property="Background" Value="{StaticResource WaqtiTealBrush}" />
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="MinHeight" Value="40" />
+                <Setter Property="Padding" Value="18,8" />
+            </Style>
+
+            <Style x:Key="WaqtiDataGrid" TargetType="DataGrid" BasedOn="{StaticResource MaterialDesignDataGrid}">
+                <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="RowHeight" Value="40" />
+                <Setter Property="HeadersVisibility" Value="Column" />
+                <Setter Property="SelectionUnit" Value="FullRow" />
             </Style>
 
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />

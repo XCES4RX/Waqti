@@ -8,28 +8,43 @@
         <StackPanel Margin="24,16,24,24">
 
             <!-- ═══ Standard Users Section ═══ -->
-            <Border Background="#FFFFFF" CornerRadius="12" BorderBrush="#E2E8F0" BorderThickness="1" Padding="16,14" Margin="0,0,0,16">
-                <DockPanel>
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <Border Background="#EFF6FF" CornerRadius="8" Width="32" Height="32" Margin="0,0,10,0">
-                            <md:PackIcon Kind="AccountMultiple" Width="18" Height="18" Foreground="#2563EB" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <TextBlock Text="{Binding [std_users], Source={x:Static services:LocalizedStrings.Instance}}"
-                                   FontSize="15" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center" />
+            <Border Background="{StaticResource WaqtiSurfaceBrush}" CornerRadius="12" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" Padding="20,16" Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Background="{StaticResource WaqtiTealTintBrush}" CornerRadius="9" Width="36" Height="36" Margin="0,0,12,0">
+                                <md:PackIcon Kind="AccountMultiple" Width="19" Height="19" Foreground="{StaticResource WaqtiTealBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="{Binding [std_users], Source={x:Static services:LocalizedStrings.Instance}}" Style="{StaticResource WaqtiSectionTitle}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding LastRefreshedText}" FontSize="12" Foreground="{StaticResource WaqtiMutedBrush}" Margin="48,4,0,0" />
                     </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                        <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                                 md:HintAssist.Hint="{Binding [hint_search_child], Source={x:Static services:LocalizedStrings.Instance}}"
+                                 md:HintAssist.IsFloating="False" Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                 Width="240" Height="40" Padding="10,4" VerticalContentAlignment="Center" />
+                        <Button Style="{StaticResource MaterialDesignOutlinedButton}"
+                                Command="{Binding RefreshUsersCommand}"
+                                ToolTip="{Binding [tooltip_refresh_users], Source={x:Static services:LocalizedStrings.Instance}}"
+                                AutomationProperties.Name="{Binding [tooltip_refresh_users], Source={x:Static services:LocalizedStrings.Instance}}"
+                                MinWidth="44" Height="40" Padding="12,6" Margin="10,0,0,0">
+                            <md:PackIcon Kind="Refresh" Width="18" Height="18" Foreground="{StaticResource WaqtiTealBrush}" />
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
 
-                    <Button DockPanel.Dock="Right"
-                            Style="{StaticResource MaterialDesignIconButton}"
-                            Command="{Binding RefreshUsersCommand}"
-                            ToolTip="{Binding [tooltip_refresh_users], Source={x:Static services:LocalizedStrings.Instance}}"
-                            Width="32" Height="32" HorizontalAlignment="Right">
-                        <md:PackIcon Kind="Refresh" Width="18" Height="18" Foreground="#64748B" />
-                    </Button>
-                </DockPanel>
+            <Border Background="{StaticResource WaqtiCoralTintBrush}" BorderBrush="{StaticResource WaqtiCoralBrush}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14" Visibility="{Binding UsersErrorVisibility}">
+                <TextBlock Text="{Binding UsersErrorMessage}" Foreground="{StaticResource WaqtiCoralBrush}" TextWrapping="Wrap" />
             </Border>
 
             <!-- Helper card when no standard child user exists -->
-            <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1.5" CornerRadius="12" Padding="18,16" Margin="0,0,0,16"
+            <Border Background="#F8FAFC" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1.5" CornerRadius="12" Padding="18,16" Margin="0,0,0,16"
                     Visibility="{Binding NoStandardUsersVisibility}">
                 <DockPanel>
                     <Border Background="#EFF6FF" CornerRadius="10" Width="42" Height="42" Margin="0,0,14,0" DockPanel.Dock="Left">
@@ -45,7 +60,7 @@
             </Border>
 
             <!-- Standard Users Cards -->
-            <ItemsControl ItemsSource="{Binding StandardUsers}" Margin="0,0,0,24">
+            <ItemsControl ItemsSource="{Binding FilteredStandardUsers}" Margin="0,0,0,8">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <WrapPanel />
@@ -53,8 +68,8 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Width="230" Margin="0,0,16,16" Background="#FFFFFF" CornerRadius="14"
-                                BorderBrush="#E2E8F0" BorderThickness="1" Cursor="Hand">
+                        <Border Width="260" Margin="0,0,14,14" Background="{StaticResource WaqtiSurfaceBrush}" CornerRadius="12"
+                                BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" Cursor="Hand">
                             <Border.Effect>
                                 <DropShadowEffect BlurRadius="12" ShadowDepth="2" Direction="270" Color="#0F172A" Opacity="0.04" />
                             </Border.Effect>
@@ -86,6 +101,10 @@
                                                    TextAlignment="Center" />
                                     </Border>
 
+                                    <ProgressBar Value="{Binding UsagePercent}" Maximum="100" Height="5" Margin="8,0,8,10"
+                                                 Background="{StaticResource WaqtiTealTintBrush}" Foreground="{StaticResource WaqtiTealBrush}"
+                                                 Visibility="{Binding HasDailyLimit, Converter={StaticResource BooleanToVisibilityConverter}}" />
+
                                     <!-- Schedule & Restrictions -->
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2,0,0">
                                         <md:PackIcon Kind="ClockOutline" Width="13" Height="13" Foreground="#64748B" VerticalAlignment="Center" Margin="0,0,4,0" />
@@ -105,8 +124,12 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
+            <Border Background="{StaticResource WaqtiSurfaceBrush}" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" CornerRadius="10" Padding="16,14" Margin="0,0,0,20" Visibility="{Binding SearchEmptyVisibility}">
+                <TextBlock Text="{Binding [search_empty], Source={x:Static services:LocalizedStrings.Instance}}" Foreground="{StaticResource WaqtiMutedBrush}" />
+            </Border>
+
             <!-- ═══ Administrator Users Section ═══ -->
-            <Border Background="#FFFFFF" CornerRadius="12" BorderBrush="#E2E8F0" BorderThickness="1" Padding="16,14" Margin="0,0,0,8">
+            <Border Background="{StaticResource WaqtiSurfaceBrush}" CornerRadius="12" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" Padding="16,14" Margin="0,0,0,8">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Border Background="#F1F5F9" CornerRadius="8" Width="32" Height="32" Margin="0,0,10,0">
@@ -129,8 +152,8 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Width="230" Margin="0,0,16,16" Background="#F8FAFC" CornerRadius="14"
-                                BorderBrush="#E2E8F0" BorderThickness="1" Opacity="0.75" Padding="18">
+                        <Border Width="260" Margin="0,0,14,14" Background="#F7F9F8" CornerRadius="12"
+                                BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" Padding="18">
                             <StackPanel HorizontalAlignment="Center">
                                 <Border Background="#E2E8F0" CornerRadius="26" Width="52" Height="52" Margin="0,0,0,10" HorizontalAlignment="Center">
                                     <md:PackIcon Kind="AccountTie" Width="30" Height="30" Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -148,7 +171,7 @@
             </ItemsControl>
 
             <!-- ═══ Events Section ═══ -->
-            <Border Background="#FFFFFF" CornerRadius="12" BorderBrush="#E2E8F0" BorderThickness="1" Padding="16,14" Margin="0,0,0,12">
+            <Border Background="{StaticResource WaqtiSurfaceBrush}" CornerRadius="12" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" Padding="16,14" Margin="0,0,0,12">
                 <DockPanel>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Border Background="#F0FDF4" CornerRadius="8" Width="32" Height="32" Margin="0,0,10,0">
@@ -169,8 +192,9 @@
             </Border>
 
             <!-- DataGrid inside card -->
-            <Border Background="#FFFFFF" CornerRadius="12" BorderBrush="#E2E8F0" BorderThickness="1" Padding="8" Margin="0,0,0,16">
+            <Border Background="{StaticResource WaqtiSurfaceBrush}" CornerRadius="12" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" Padding="8" Margin="0,0,0,16">
                 <DataGrid ItemsSource="{Binding EventRecords}"
+                          Style="{StaticResource WaqtiDataGrid}"
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
                           CanUserAddRows="False"
@@ -186,13 +210,19 @@
                         <DataGridTextColumn Header="{Binding [col_username], Source={x:Static services:LocalizedStrings.Instance}}"
                                             Binding="{Binding Username}" Width="130" />
                         <DataGridTextColumn Header="{Binding [col_sid], Source={x:Static services:LocalizedStrings.Instance}}"
-                                            Binding="{Binding UserSid}" Width="250" />
+                                            Binding="{Binding UserSid}" Width="160" />
                         <DataGridTextColumn Header="{Binding [col_event], Source={x:Static services:LocalizedStrings.Instance}}"
                                             Binding="{Binding EventType}" Width="130" />
                         <DataGridTextColumn Header="{Binding [col_details], Source={x:Static services:LocalizedStrings.Instance}}"
                                             Binding="{Binding Details}" Width="*" />
                     </DataGrid.Columns>
                 </DataGrid>
+            </Border>
+            <Border Background="{StaticResource WaqtiSurfaceBrush}" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" CornerRadius="10" Padding="16,14" Margin="0,0,0,16" Visibility="{Binding EventsEmptyVisibility}">
+                <TextBlock Text="{Binding [events_empty], Source={x:Static services:LocalizedStrings.Instance}}" Foreground="{StaticResource WaqtiMutedBrush}" />
+            </Border>
+            <Border Background="{StaticResource WaqtiCoralTintBrush}" BorderBrush="{StaticResource WaqtiCoralBrush}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,16" Visibility="{Binding EventsErrorVisibility}">
+                <TextBlock Text="{Binding EventsErrorMessage}" Foreground="{StaticResource WaqtiCoralBrush}" TextWrapping="Wrap" />
             </Border>
 
         </StackPanel>

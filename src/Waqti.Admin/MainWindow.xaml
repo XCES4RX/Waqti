@@ -8,10 +8,12 @@
         Icon="pack://application:,,,/icon.ico"
         Title="{Binding [app_title], Source={x:Static services:LocalizedStrings.Instance}}"
         FlowDirection="{Binding FlowDirection, Source={x:Static services:LocalizedStrings.Instance}}"
-        Height="730" Width="1120"
-        MinHeight="600" MinWidth="900"
+        Height="760" Width="1160"
+        MinHeight="620" MinWidth="900"
         WindowStartupLocation="CenterScreen"
-        Background="#F8FAFC"
+        Background="{StaticResource WaqtiCanvasBrush}"
+        FontFamily="Segoe UI Variable, Segoe UI"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
         Style="{StaticResource MaterialDesignWindow}">
     <Window.DataContext>
         <vm:MainViewModel />
@@ -30,7 +32,7 @@
 
     <DockPanel>
         <!-- Sleek Top Application Bar -->
-        <Border DockPanel.Dock="Top" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="16,10">
+        <Border DockPanel.Dock="Top" Background="{StaticResource WaqtiSurfaceBrush}" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="0,0,0,1" Padding="22,12">
             <DockPanel LastChildFill="True">
                 <!-- Branding: Icon + Title + Subtitle -->
                 <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
@@ -64,7 +66,7 @@
                     <Button Command="{Binding StartServiceCommand}"
                             Style="{StaticResource MaterialDesignFlatButton}"
                             Height="32" Padding="0" Margin="0,0,12,0">
-                        <Border Style="{StaticResource StatusPill}">
+                        <Border Style="{StaticResource StatusPill}" ToolTip="{Binding ServiceStatusText}">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Ellipse Width="8" Height="8" Fill="{Binding ServiceStatusColor}" VerticalAlignment="Center" Margin="0,0,6,0" />
                                 <TextBlock Text="{Binding ServiceStatusText}" FontSize="11" FontWeight="SemiBold"

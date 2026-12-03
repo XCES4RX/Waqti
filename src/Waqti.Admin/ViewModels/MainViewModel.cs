@@ -173,13 +173,13 @@ public partial class MainViewModel : ObservableObject
         if (isRunning)
         {
             ServiceStatusText = LocalizationManager.T("service_active", lang);
-            ServiceStatusColor = new SolidColorBrush(Color.FromRgb(16, 185, 129)); // Modern Emerald Green
+            ServiceStatusColor = new SolidColorBrush(Color.FromRgb(22, 124, 120)); // Waqti teal: running
             IsServiceRunning = true;
         }
         else
         {
             ServiceStatusText = LocalizationManager.T("service_down", lang);
-            ServiceStatusColor = new SolidColorBrush(Color.FromRgb(239, 68, 68)); // Modern Crimson
+            ServiceStatusColor = new SolidColorBrush(Color.FromRgb(198, 93, 82)); // Waqti coral: stopped
             IsServiceRunning = false;
         }
 
@@ -198,13 +198,13 @@ public partial class MainViewModel : ObservableObject
                 if (settings.IsCloudPaired || anyUserPaired)
                 {
                     TelegramStatusText = LocalizationManager.T("telegram_cloud_active", lang);
-                    TelegramStatusColor = new SolidColorBrush(Color.FromRgb(22, 163, 74)); // Modern Green
+                    TelegramStatusColor = new SolidColorBrush(Color.FromRgb(22, 124, 120)); // Modern Green
                     TelegramStatusToolTip = LocalizationManager.T("telegram_tooltip_cloud_active", lang);
                 }
                 else
                 {
                     TelegramStatusText = LocalizationManager.T("telegram_cloud_pairing", lang);
-                    TelegramStatusColor = new SolidColorBrush(Color.FromRgb(217, 119, 6)); // Amber / Orange
+                    TelegramStatusColor = new SolidColorBrush(Color.FromRgb(217, 164, 65)); // Amber / Orange
                     TelegramStatusToolTip = LocalizationManager.T("telegram_tooltip_cloud_pairing", lang);
                 }
             }
@@ -213,27 +213,27 @@ public partial class MainViewModel : ObservableObject
                 if (string.IsNullOrWhiteSpace(settings.TelegramChatId))
                 {
                     TelegramStatusText = LocalizationManager.T("telegram_pairing", lang);
-                    TelegramStatusColor = new SolidColorBrush(Color.FromRgb(217, 119, 6)); // Amber
+                    TelegramStatusColor = new SolidColorBrush(Color.FromRgb(217, 164, 65)); // Amber
                     TelegramStatusToolTip = LocalizationManager.T("telegram_tooltip_custom_pairing", lang);
                 }
                 else
                 {
                     TelegramStatusText = LocalizationManager.T("telegram_active", lang);
-                    TelegramStatusColor = new SolidColorBrush(Color.FromRgb(22, 163, 74)); // Modern Green
+                    TelegramStatusColor = new SolidColorBrush(Color.FromRgb(22, 124, 120)); // Modern Green
                     TelegramStatusToolTip = LocalizationManager.T("telegram_tooltip_custom_active", lang);
                 }
             }
             else
             {
                 TelegramStatusText = LocalizationManager.T("telegram_off", lang);
-                TelegramStatusColor = new SolidColorBrush(Color.FromRgb(148, 163, 184)); // Slate gray
+                TelegramStatusColor = new SolidColorBrush(Color.FromRgb(124, 137, 136)); // Slate gray
                 TelegramStatusToolTip = LocalizationManager.T("telegram_tooltip_disabled", lang);
             }
         }
         catch
         {
             TelegramStatusText = LocalizationManager.T("telegram_off", lang);
-            TelegramStatusColor = new SolidColorBrush(Color.FromRgb(148, 163, 184));
+            TelegramStatusColor = new SolidColorBrush(Color.FromRgb(124, 137, 136));
             TelegramStatusToolTip = LocalizationManager.T("telegram_tooltip_disabled", lang);
         }
     }

@@ -6,7 +6,7 @@
 
     <DockPanel>
         <!-- Modern Top Back Bar -->
-        <Border DockPanel.Dock="Top" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="16,8">
+        <Border DockPanel.Dock="Top" Background="{StaticResource WaqtiSurfaceBrush}" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="0,0,0,1" Padding="16,8">
             <Button Command="{Binding GoBackCommand}"
                     Style="{StaticResource MaterialDesignFlatButton}"
                     HorizontalAlignment="Left" Padding="8,4">
@@ -19,10 +19,10 @@
         </Border>
 
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-            <StackPanel Margin="24,16,24,32" MaxWidth="880" HorizontalAlignment="Left">
+            <StackPanel Margin="28,24,28,32" MaxWidth="960" HorizontalAlignment="Center">
 
                 <!-- ═══ Section 1: Language & Localization ═══ -->
-                <Border Background="#FFFFFF" CornerRadius="12" BorderBrush="#E2E8F0" BorderThickness="1" Padding="16,14" Margin="0,0,0,12">
+                <Border Background="{StaticResource WaqtiSurfaceBrush}" CornerRadius="12" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" Padding="16,14" Margin="0,0,0,12">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Border Background="#EEF2FF" CornerRadius="8" Width="32" Height="32" Margin="0,0,10,0">
                             <md:PackIcon Kind="Translate" Width="18" Height="18" Foreground="#4F46E5" HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -32,7 +32,7 @@
                     </StackPanel>
                 </Border>
 
-                <Border Background="#FFFFFF" CornerRadius="14" BorderBrush="#E2E8F0" BorderThickness="1" Padding="20" Margin="0,0,0,24">
+                <Border Background="{StaticResource WaqtiSurfaceBrush}" CornerRadius="14" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" Padding="20" Margin="0,0,0,24">
                     <StackPanel>
                         <Grid Margin="0,0,0,16">
                             <Grid.ColumnDefinitions>
@@ -77,7 +77,7 @@
                 </Border>
 
                 <!-- ═══ Section 2: Telegram Bot Integration ═══ -->
-                <Border Background="#FFFFFF" CornerRadius="12" BorderBrush="#E2E8F0" BorderThickness="1" Padding="16,14" Margin="0,0,0,12">
+                <Border Background="{StaticResource WaqtiSurfaceBrush}" CornerRadius="12" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" Padding="16,14" Margin="0,0,0,12">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Border Background="#EFF6FF" CornerRadius="8" Width="32" Height="32" Margin="0,0,10,0">
                             <md:PackIcon Kind="Send" Width="18" Height="18" Foreground="#2563EB" HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -87,17 +87,17 @@
                     </StackPanel>
                 </Border>
 
-                <Border Background="#FFFFFF" CornerRadius="14" BorderBrush="#E2E8F0" BorderThickness="1" Padding="20" Margin="0,0,0,24">
+                <Border Background="{StaticResource WaqtiSurfaceBrush}" CornerRadius="14" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" Padding="20" Margin="0,0,0,24">
                     <StackPanel>
                         <!-- Info Notice: Pairing is configured per-child in Dashboard -->
-                        <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,0,16">
+                        <Border Background="#F8FAFC" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,0,16">
                             <DockPanel>
                                 <Border Background="#EFF6FF" CornerRadius="8" Width="36" Height="36" Margin="0,0,12,0" DockPanel.Dock="Left">
                                     <md:PackIcon Kind="AccountChildCircle" Foreground="#2563EB" Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="ربط حسابات الأطفال ببوت وقتي (@Waqti_bot)" FontWeight="Bold" FontSize="13" Foreground="#1E293B" />
-                                    <TextBlock Text="يتم ربط كل طفل بكود اقتران خاص به من داخل بطاقة حسابه في لوحة التحكم الرئيسية، لضمان استقلالية التحكم في كل طفل ومنع تقييد حساب ولي الأمر."
+                                    <TextBlock Text="{Binding [settings_pairing_title], Source={x:Static services:LocalizedStrings.Instance}}" FontWeight="Bold" FontSize="13" Foreground="#1E293B" />
+                                    <TextBlock Text="{Binding [settings_pairing_desc], Source={x:Static services:LocalizedStrings.Instance}}"
                                                Foreground="#64748B" FontSize="11.5" Margin="0,3,0,0" TextWrapping="Wrap" />
                                 </StackPanel>
                             </DockPanel>
@@ -183,7 +183,7 @@
                 </Border>
 
                 <!-- ═══ Section 3: Silent Auto-Update ═══ -->
-                <Border Background="#FFFFFF" CornerRadius="12" BorderBrush="#E2E8F0" BorderThickness="1" Padding="16,14" Margin="0,0,0,12">
+                <Border Background="{StaticResource WaqtiSurfaceBrush}" CornerRadius="12" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" Padding="16,14" Margin="0,0,0,12">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Border Background="#F0FDF4" CornerRadius="8" Width="32" Height="32" Margin="0,0,10,0">
                             <md:PackIcon Kind="Update" Width="18" Height="18" Foreground="#16A34A" HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -193,7 +193,7 @@
                     </StackPanel>
                 </Border>
 
-                <Border Background="#FFFFFF" CornerRadius="14" BorderBrush="#E2E8F0" BorderThickness="1" Padding="20" Margin="0,0,0,24">
+                <Border Background="{StaticResource WaqtiSurfaceBrush}" CornerRadius="14" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" Padding="20" Margin="0,0,0,24">
                     <StackPanel>
                         <CheckBox Content="{Binding [chk_enable_autoupdate], Source={x:Static services:LocalizedStrings.Instance}}"
                                   IsChecked="{Binding AutoUpdateEnabled}"
@@ -234,14 +234,14 @@
 
                                 <!-- Action Buttons: Download / Install -->
                                 <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                    <Button Content="تحميل التحديث الآن"
+                                    <Button Content="{Binding [btn_download_update], Source={x:Static services:LocalizedStrings.Instance}}"
                                             Command="{Binding DownloadUpdateCommand}"
                                             Visibility="{Binding CanDownload, Converter={StaticResource BooleanToVisibilityConverter}}"
                                             Background="#16A34A" Foreground="#FFFFFF"
                                             BorderThickness="0" Height="38" Padding="20,0" Margin="0,0,10,0"
                                             Style="{StaticResource MaterialDesignRaisedButton}" />
 
-                                    <Button Content="تثبيت التحديث الآن وإعادة التشغيل"
+                                    <Button Content="{Binding [btn_install_update], Source={x:Static services:LocalizedStrings.Instance}}"
                                             Command="{Binding InstallUpdateCommand}"
                                             Visibility="{Binding IsReadyToInstall, Converter={StaticResource BooleanToVisibilityConverter}}"
                                             Background="#2563EB" Foreground="#FFFFFF"
@@ -254,7 +254,7 @@
                 </Border>
 
                 <!-- ═══ Section 4: Child Session Floating Countdown Overlay ═══ -->
-                <Border Background="#FFFFFF" CornerRadius="12" BorderBrush="#E2E8F0" BorderThickness="1" Padding="16,14" Margin="0,0,0,12">
+                <Border Background="{StaticResource WaqtiSurfaceBrush}" CornerRadius="12" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" Padding="16,14" Margin="0,0,0,12">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Border Background="#FEF3C7" CornerRadius="8" Width="32" Height="32" Margin="0,0,10,0">
                             <md:PackIcon Kind="TimerOutline" Width="18" Height="18" Foreground="#D97706" HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -264,7 +264,7 @@
                     </StackPanel>
                 </Border>
 
-                <Border Background="#FFFFFF" CornerRadius="14" BorderBrush="#E2E8F0" BorderThickness="1" Padding="20">
+                <Border Background="{StaticResource WaqtiSurfaceBrush}" CornerRadius="14" BorderBrush="{StaticResource WaqtiLineBrush}" BorderThickness="1" Padding="20">
                     <StackPanel>
                         <CheckBox Content="{Binding [chk_show_overlay], Source={x:Static services:LocalizedStrings.Instance}}"
                                   IsChecked="{Binding ShowCountdownOverlay}"
