@@ -29,6 +29,8 @@ public partial class UserRow : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(LimitSummary))]
+    [NotifyPropertyChangedFor(nameof(UsagePercent))]
+    [NotifyPropertyChangedFor(nameof(HasDailyLimit))]
     private int? _dailyMinutes;
 
     [ObservableProperty]
@@ -41,10 +43,17 @@ public partial class UserRow : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(LimitSummary))]
+    [NotifyPropertyChangedFor(nameof(UsagePercent))]
     private int _todayMinutesUsed;
 
     [ObservableProperty]
     private string _restrictionsSummary = string.Empty;
+
+    public bool HasDailyLimit => DailyMinutes.HasValue;
+
+    public double UsagePercent => DailyMinutes is > 0
+        ? Math.Clamp(TodayMinutesUsed * 100.0 / DailyMinutes.Value, 0, 100)
+        : 0;
 
     public string LimitSummary
     {

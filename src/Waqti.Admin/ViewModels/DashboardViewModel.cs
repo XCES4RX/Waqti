@@ -24,6 +24,33 @@ public partial class DashboardViewModel : ObservableObject
     [ObservableProperty]
     private Visibility _noStandardUsersVisibility = Visibility.Collapsed;
 
+    [ObservableProperty]
+    private ObservableCollection<UserRow> _filteredStandardUsers = [];
+
+    [ObservableProperty]
+    private string _searchQuery = string.Empty;
+
+    [ObservableProperty]
+    private string _lastRefreshedText = string.Empty;
+
+    [ObservableProperty]
+    private string _usersErrorMessage = string.Empty;
+
+    [ObservableProperty]
+    private Visibility _usersErrorVisibility = Visibility.Collapsed;
+
+    [ObservableProperty]
+    private Visibility _searchEmptyVisibility = Visibility.Collapsed;
+
+    [ObservableProperty]
+    private Visibility _eventsEmptyVisibility = Visibility.Collapsed;
+
+    [ObservableProperty]
+    private string _eventsErrorMessage = string.Empty;
+
+    [ObservableProperty]
+    private Visibility _eventsErrorVisibility = Visibility.Collapsed;
+
     public Dictionary<string, string> SidToUsername { get; private set; } = new();
 
     public DashboardViewModel(Action<UserRow> navigateToDetail)
@@ -37,11 +64,25 @@ public partial class DashboardViewModel : ObservableObject
         RefreshEvents();
     }
 
+    partial void OnSearchQueryChanged(string value) => ApplyUserFilter();
+
+    private void ApplyUserFilter()
+    {
+        var query = SearchQuery.Trim();
+        var matches = StandardUsers.Where(user => string.IsNullOrEmpty(query)
+            || user.Username.Contains(query, StringComparison.CurrentCultureIgnoreCase)).ToList();
+        FilteredStandardUsers = new ObservableCollection<UserRow>(matches);
+        SearchEmptyVisibility = string.IsNullOrEmpty(query) || matches.Count > 0
+            ? Visibility.Collapsed : Visibility.Visible;
+    }
+
     [RelayCommand]
     private void RefreshUsers()
     {
         try
         {
+            UsersErrorMessage = string.Empty;
+            UsersErrorVisibility = Visibility.Collapsed;
             var systemUsers = UserDiscovery.GetAllLocalUsers();
 
             foreach (var (sid, username, isAdmin) in systemUsers)
@@ -80,25 +121,41 @@ public partial class DashboardViewModel : ObservableObject
             StandardUsers = new ObservableCollection<UserRow>(standard);
             AdminUsers = new ObservableCollection<UserRow>(admins);
             NoStandardUsersVisibility = standard.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            ApplyUserFilter();
+            LastRefreshedText = Waqti.Core.Localization.LocalizationManager.T(
+                "last_refresh_format", LocalizedStrings.Instance.CurrentLanguage, DateTime.Now.ToString("t"));
+            UsersErrorMessage = string.Empty;
+            UsersErrorVisibility = Visibility.Collapsed;
 
             SidToUsername = standard.Concat(admins).ToDictionary(u => u.Sid, u => u.Username);
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Error loading users: {ex.Message}", "Error",
-                MessageBoxButton.OK, MessageBoxImage.Error);
+            UsersErrorMessage = ex.Message;
+            UsersErrorVisibility = Visibility.Visible;
         }
     }
 
     [RelayCommand]
     private void RefreshEvents()
     {
-        var events = EventRepository.GetEvents();
-        foreach (var evt in events)
+        try
         {
-            evt.Username = SidToUsername.TryGetValue(evt.UserSid, out var name) ? name : evt.UserSid;
+            EventsErrorMessage = string.Empty;
+            EventsErrorVisibility = Visibility.Collapsed;
+            var events = EventRepository.GetEvents();
+            foreach (var evt in events)
+            {
+                evt.Username = SidToUsername.TryGetValue(evt.UserSid, out var name) ? name : evt.UserSid;
+            }
+            EventRecords = new ObservableCollection<EventRecord>(events);
+            EventsEmptyVisibility = events.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         }
-        EventRecords = new ObservableCollection<EventRecord>(events);
+        catch (Exception ex)
+        {
+            EventsErrorMessage = ex.Message;
+            EventsErrorVisibility = Visibility.Visible;
+        }
     }
 
     [RelayCommand]
